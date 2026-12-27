@@ -46,7 +46,7 @@ lp-k8s/
 ### 第 1 章 · `01-architecture-and-pods`（搭集群 & 吃透 Pod）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |
 | :--- | :--- | :--- | :--- |
-| **EP 03** | `本地多节点集群实战与 Pod 生命周期` | Kind 3 分钟拉起 1 Master + 2 Worker 多节点集群；Pod 状态机、InitContainer、Sidecar 与排障三板斧 | ⏳ 待更新 |
+| **EP 03** | [本地多节点集群实战与 Pod 生命周期](./docs/01-architecture-and-pods/03-kind-cluster-and-pod-lifecycle.md) | Kind 3 分钟拉起 1 Master + 2 Worker 多节点集群；Pod 豌豆荚结构、InitContainer/Sidecar、状态机与排障三板斧（[配套靶场实验](./labs/01-architecture-and-pods/03-kind-cluster-and-pod-lifecycle/)） | 🚧 成片制作中 |
 | **EP 04** | `Pod 深度内核：Pause 根容器、优雅停机与终止链路` | 同一 Pod 共享网络/存储原理；`SIGTERM` → `preStop` → 摘流零丢包完整时序 | ⏳ 待更新 |
 
 ### 第 2 章 · `02-workloads-and-rollout`（无状态工作负载）

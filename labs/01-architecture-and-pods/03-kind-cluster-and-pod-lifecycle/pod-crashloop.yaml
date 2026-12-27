@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pulse-crashloop
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - "echo '[ERROR] missing required env DATABASE_URL, exiting with code 1!' >&2; sleep 2; exit 1"
