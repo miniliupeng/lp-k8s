@@ -1,0 +1,31 @@
+# EP 01 标准声明式 Deployment 配置文件
+# 运行：kubectl apply -f deployment.yaml
+apiVersion: apps/v1            # 使用稳定版 apps/v1 工作负载 API
+kind: Deployment               # 资源类型：管理无状态应用副本与零停机滚动更新
+metadata:
+  name: nginx-web              # 资源名称，方便后续 kubectl get/describe 查询
+  labels:
+    course: lp-k8s
+    episode: ep01
+spec:
+  replicas: 3                  # 核心期望状态：无论发生什么，集群必须始终保持 3 个健康副本
+  selector:
+    matchLabels:
+      app: nginx-web           # Deployment 通过该标签认领并管理对应的 Pod
+  template:                    # Pod 蓝图模板：每个副本都严格按此模板创建
+    metadata:
+      labels:
+        app: nginx-web         # 必须与上方 selector.matchLabels 完全一致
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25-alpine
+          ports:
+            - containerPort: 80
+          resources:           # 养成生产好习惯：从第一天起声明资源请求与上限
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"

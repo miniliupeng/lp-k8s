@@ -1,0 +1,11 @@
+# Private creator voice recordings & local cloning/mixing scripts (NEVER push to public repo)
+voice/
+scripts/
+
+# OS & editor junk
+.DS_Store
+*.swp
+.vscode/
+.idea/
+__pycache__/
+*.pyc
