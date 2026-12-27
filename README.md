@@ -41,7 +41,7 @@ lp-k8s/
 | :--- | :--- | :--- | :--- |
 | **EP 00** | `课程先导片：护眼动态图解带你从零精通云原生与 K8s` | 66 秒看懂整套系列路线、动态可视化风格与开源配套实验 | [▶ B 站观看](https://www.bilibili.com/video/BV1Xp2VzoEDo/) |
 | **EP 01** | [云原生全景与 K8s 架构初体验](./docs/01-architecture-and-pods/01-k8s-architecture-and-yaml.md) | 物理机→VM→容器→K8s、Node、Control Plane、`kubectl` & 声明式 YAML（[配套实验](./labs/01-architecture-and-pods/01-k8s-architecture-and-yaml/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1Xp2VzoEah/) |
-| **EP 02** | [Docker 实战速通：镜像分层与多阶段构建](./docs/00-containers-and-docker/02-docker-layers-and-multistage.md) | UnionFS 只读分层、构建缓存加速（4 分钟→2 秒）、多阶段构建（1.18 GB→82 MB 瘦身 93%）、端口/卷/网络与生产 4 道护城河（[配套实验](./labs/00-containers-and-docker/02-docker-layers-and-multistage/)） | 🎬 成片已就绪（即将上线） |
+| **EP 02** | [Docker 实战速通：镜像分层与多阶段构建](./docs/00-containers-and-docker/02-docker-layers-and-multistage.md) | UnionFS 只读分层、构建缓存加速（4 分钟→2 秒）、多阶段构建（1.18 GB→82 MB 瘦身 93%）、端口/卷/网络与生产 4 道护城河（[配套实验](./labs/00-containers-and-docker/02-docker-layers-and-multistage/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1V225zcEA8/) |
 
 ### 第 1 章 · `01-architecture-and-pods`（搭集群 & 吃透 Pod）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |
