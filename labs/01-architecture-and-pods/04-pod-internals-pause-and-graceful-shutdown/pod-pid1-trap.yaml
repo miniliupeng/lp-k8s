@@ -1,0 +1,18 @@
+# EP 04 实验三（反面教材）：Shell 包装导致 PID 1 吞掉 SIGTERM，被迫卡满超时后遭 SIGKILL (Exit 137)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-pid1-trap
+spec:
+  # 故意设短为 8 秒，方便快速观察 SIGKILL 强杀效果
+  terminationGracePeriodSeconds: 8
+  containers:
+    - name: trap-app
+      image: busybox:1.36
+      # 反面示范：未捕获信号且未 exec 替换 PID 1，sh 会吞掉 SIGTERM 直到超时被 SIGKILL 击杀
+      command:
+        - sh
+        - -c
+        - |
+          echo "[$(date +%H:%M:%S)] trap-app 启动（反面教材：吞掉 SIGTERM）"
+          sleep 3600

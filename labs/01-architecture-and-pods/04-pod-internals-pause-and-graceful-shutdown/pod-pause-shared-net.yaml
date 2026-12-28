@@ -1,0 +1,25 @@
+# EP 04 实验一：验证同 Pod 双容器共享 Pause 根容器的 Network Namespace (127.0.0.1)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-pause-demo
+  labels:
+    app: pause-demo
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27-alpine
+      ports:
+        - containerPort: 80
+    - name: inspector
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          echo "=== [inspector] 访问同 Pod 内的 127.0.0.1:80 ==="
+          sleep 2
+          wget -qO- http://127.0.0.1:80 | head -n 5
+          echo "=== [inspector] 查看共享网卡 eth0 与 lo ==="
+          ip addr show eth0 | head -n 4
+          sleep 3600
