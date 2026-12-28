@@ -1,0 +1,43 @@
+# EP 06 实验：v2 正常零停机升级版本 (nginx:1.27-alpine)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulse-rollout
+  annotations:
+    kubernetes.io/change-cause: "v2 正常升级 (nginx:1.27-alpine)"
+spec:
+  replicas: 4
+  revisionHistoryLimit: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: pulse-rollout
+  template:
+    metadata:
+      labels:
+        app: pulse-rollout
+        version: v2
+    spec:
+      terminationGracePeriodSeconds: 15
+      containers:
+        - name: pulse-web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: "30m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"
