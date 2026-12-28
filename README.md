@@ -50,9 +50,9 @@ lp-k8s/
 | **EP 04** | [Pod 深度内核：Pause 根容器、优雅停机与终止链路](./docs/01-architecture-and-pods/04-pod-internals-pause-and-graceful-shutdown.md) | 同一 Pod 共享网络/存储的 Pause 根容器底层原理；`preStop` → `SIGTERM` → 摘流零丢包完整时序与 PID 1 信号陷阱（[配套靶场实验](./labs/01-architecture-and-pods/04-pod-internals-pause-and-graceful-shutdown/)） | [▶ B 站观看](https://www.bilibili.com/video/BV11Z2WzCEAX/) |
 
 ### 第 2 章 · `02-workloads-and-rollout`（无状态工作负载）
-| 集数 | 标题 | 核心实战与避坑重点 | 状态 |
+| 集数 | 标题 | 核心实战与避坑重点 | 视频与状态 |
 | :--- | :--- | :--- | :--- |
-| **EP 05** | `Deployment 与 ReplicaSet：自愈与弹性扩缩` | Label Selector 弱耦合机制、副本数调谐循环、`scale` 扩缩容与 `Pulse` 后端首次部署 | ⏳ 待更新 |
+| **EP 05** | [Deployment 与 ReplicaSet：自愈与弹性扩缩](./docs/02-workloads-and-rollout/05-deployment-and-replicaset.md) | Label Selector 弱耦合机制、副本数控制循环、`scale` 扩缩容与 `Pulse` 后端首次多副本部署（[配套靶场实验](./labs/02-workloads-and-rollout/05-deployment-and-replicaset/)） | 🚧 成片制作中 |
 | **EP 06** | `零停机滚动更新、蓝绿/金丝雀与一键回滚` | `maxSurge` / `maxUnavailable` 精确控制、版本发错秒级 `rollout undo` | ⏳ 待更新 |
 | **EP 07** | `守护进程与离线任务：DaemonSet、Job 与 CronJob` | 日志采集 Agent 为什么用 DaemonSet？定时备份与并发策略 `concurrencyPolicy` | ⏳ 待更新 |
 
