@@ -47,7 +47,7 @@ lp-k8s/
 | 集数 | 标题 | 核心实战与避坑重点 | 视频与状态 |
 | :--- | :--- | :--- | :--- |
 | **EP 03** | [本地多节点集群实战与 Pod 生命周期](./docs/01-architecture-and-pods/03-kind-cluster-and-pod-lifecycle.md) | Kind 3 分钟拉起 1 Master + 2 Worker 多节点集群；Pod 豌豆荚结构、InitContainer/Sidecar、状态机与排障三板斧（[配套靶场实验](./labs/01-architecture-and-pods/03-kind-cluster-and-pod-lifecycle/)） | [▶ B 站观看](https://www.bilibili.com/video/BV15Q2EzVEHN/) |
-| **EP 04** | [Pod 深度内核：Pause 根容器、优雅停机与终止链路](./docs/01-architecture-and-pods/04-pod-internals-pause-and-graceful-shutdown.md) | 同一 Pod 共享网络/存储的 Pause 根容器底层原理；`preStop` → `SIGTERM` → 摘流零丢包完整时序与 PID 1 信号陷阱（[配套靶场实验](./labs/01-architecture-and-pods/04-pod-internals-pause-and-graceful-shutdown/)） | 🚧 成片制作中 |
+| **EP 04** | [Pod 深度内核：Pause 根容器、优雅停机与终止链路](./docs/01-architecture-and-pods/04-pod-internals-pause-and-graceful-shutdown.md) | 同一 Pod 共享网络/存储的 Pause 根容器底层原理；`preStop` → `SIGTERM` → 摘流零丢包完整时序与 PID 1 信号陷阱（[配套靶场实验](./labs/01-architecture-and-pods/04-pod-internals-pause-and-graceful-shutdown/)） | [▶ B 站观看](https://www.bilibili.com/video/BV11Z2WzCEAX/) |
 
 ### 第 2 章 · `02-workloads-and-rollout`（无状态工作负载）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |
