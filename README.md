@@ -54,7 +54,7 @@ lp-k8s/
 | :--- | :--- | :--- | :--- |
 | **EP 05** | [Deployment 与 ReplicaSet：自愈与弹性扩缩](./docs/02-workloads-and-rollout/05-deployment-and-replicaset.md) | Label Selector 弱耦合机制、副本数控制循环、`scale` 扩缩容与 `Pulse` 后端首次多副本部署（[配套靶场实验](./labs/02-workloads-and-rollout/05-deployment-and-replicaset/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1gt2wzREGJ/) |
 | **EP 06** | [零停机滚动更新、蓝绿/金丝雀与一键回滚](./docs/02-workloads-and-rollout/06-rolling-update-and-rollback.md) | `maxSurge` / `maxUnavailable` 精确控制、蓝绿与金丝雀策略对比、版本发错秒级 `rollout undo`（[配套靶场实验](./labs/02-workloads-and-rollout/06-rolling-update-and-rollback/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1S32AzsE4o/) |
-| **EP 07** | [守护进程与离线任务：DaemonSet、Job 与 CronJob](./docs/02-workloads-and-rollout/07-daemonset-job-and-cronjob.md) | 日志采集 Agent 为什么用 DaemonSet？一次性 Job 与定时备份并发策略 `concurrencyPolicy`、时区避坑（[配套靶场实验](./labs/02-workloads-and-rollout/07-daemonset-job-and-cronjob/)） | 🚧 成片制作中 |
+| **EP 07** | [守护进程与离线任务：DaemonSet、Job 与 CronJob](./docs/02-workloads-and-rollout/07-daemonset-job-and-cronjob.md) | 日志采集 Agent 为什么用 DaemonSet？一次性 Job 与定时备份并发策略 `concurrencyPolicy`、时区避坑（[配套靶场实验](./labs/02-workloads-and-rollout/07-daemonset-job-and-cronjob/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1Wj2gzNE3s/) |
 
 ### 第 3 章 · `03-networking-and-ingress`（集群网络与流量网关）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |
