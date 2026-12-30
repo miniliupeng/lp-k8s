@@ -59,7 +59,7 @@ lp-k8s/
 ### 第 3 章 · `03-networking-and-ingress`（集群网络与流量网关）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |
 | :--- | :--- | :--- | :--- |
-| **EP 08** | [Service 与 CoreDNS：彻底解决 Pod IP 漂移](./docs/03-networking-and-ingress/08-service-and-coredns.md) | ClusterIP / NodePort / LoadBalancer 选型、`EndpointSlice` 与服务发现域名解析（[配套靶场实验](./labs/03-networking-and-ingress/08-service-and-coredns/)） | 🚧 成片制作中 |
+| **EP 08** | [Service 与 CoreDNS：彻底解决 Pod IP 漂移](./docs/03-networking-and-ingress/08-service-and-coredns.md) | ClusterIP / NodePort / LoadBalancer 选型、`EndpointSlice` 与服务发现域名解析（[配套靶场实验](./labs/03-networking-and-ingress/08-service-and-coredns/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1DE2rzPEPK/) |
 | **EP 09** | `Ingress 与现代流量网关（Gateway API）` | Nginx Ingress 七层域名/路径路由、cert-manager 自动 HTTPS、Gateway API 演进 | ⏳ 待更新 |
 | **EP 10** | `K8s 网络底层深潜：CNI、iptables/IPVS 与跨节点发包` | 一张动态图追踪跨 Node 数据包完整路径（veth pair → CNI 隧道 → kube-proxy） | ⏳ 待更新 |
 
