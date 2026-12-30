@@ -61,7 +61,7 @@ lp-k8s/
 | :--- | :--- | :--- | :--- |
 | **EP 08** | [Service 与 CoreDNS：彻底解决 Pod IP 漂移](./docs/03-networking-and-ingress/08-service-and-coredns.md) | ClusterIP / NodePort / LoadBalancer 选型、`EndpointSlice` 与服务发现域名解析（[配套靶场实验](./labs/03-networking-and-ingress/08-service-and-coredns/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1DE2rzPEPK/) |
 | **EP 09** | [Ingress 与现代流量网关（Gateway API）](./docs/03-networking-and-ingress/09-ingress-and-gateway-api.md) | Nginx Ingress 七层域名/路径路由、cert-manager 自动 HTTPS、Gateway API 演进（[配套靶场实验](./labs/03-networking-and-ingress/09-ingress-and-gateway-api/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1Yv2kzGEdS/) |
-| **EP 10** | `K8s 网络底层深潜：CNI、iptables/IPVS 与跨节点发包` | 一张动态图追踪跨 Node 数据包完整路径（veth pair → CNI 隧道 → kube-proxy） | ⏳ 待更新 |
+| **EP 10** | [K8s 网络底层深潜：CNI、iptables/IPVS 与跨节点发包](./docs/03-networking-and-ingress/10-cni-iptables-ipvs-and-packet-flow.md) | 一张动态图追踪跨 Node 数据包完整路径（veth pair → CNI 隧道 → kube-proxy）（[配套靶场实验](./labs/03-networking-and-ingress/10-cni-iptables-ipvs-and-packet-flow/)） | 🚧 成片制作中 |
 
 ### 第 4 章 · `04-config-and-storage`（配置解耦与持久化存储）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |

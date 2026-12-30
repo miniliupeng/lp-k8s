@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: net-probe
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: net-probe
+  template:
+    metadata:
+      labels:
+        app: net-probe
+    spec:
+      # 尽量把两个 Pod 调度到不同 Worker 节点，用于观察跨节点 Pod 直连通信
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - net-probe
+                topologyKey: kubernetes.io/hostname
+      containers:
+        - name: net
+          image: busybox:1.36
+          command: ["sh", "-c", "sleep 3600"]
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: net-probe-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: net-probe
+  ports:
+    - port: 80
+      targetPort: 80
