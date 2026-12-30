@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pulse-gateway
+  annotations:
+    # 生产必配：Nginx Ingress 默认仅允许 1m 上传，极易触发 413 报错
+    nginx.ingress.kubernetes.io/proxy-body-size: "20m"
+    # 配合 cert-manager 自动签发 Let's Encrypt 证书示例（生产开启）：
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: pulse.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: pulse-api-svc
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pulse-web-svc
+                port:
+                  number: 80
