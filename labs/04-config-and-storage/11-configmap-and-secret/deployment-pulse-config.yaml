@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulse-config-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pulse-config-demo
+  template:
+    metadata:
+      labels:
+        app: pulse-config-demo
+    spec:
+      containers:
+        - name: app
+          # 如已按 pulse-cloud/README.md 构建并导入 pulse-api:v1，可直接将镜像替换为 pulse-api:v1
+          image: busybox:1.36
+          command: ["sh", "-c", "sleep 3600"]
+          # 方式 1：环境变量注入（启动时冻结，改 ConfigMap 不会热更新）
+          envFrom:
+            - configMapRef:
+                name: pulse-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pulse-secret
+                  key: DB_PASSWORD
+          # 方式 2：Volume 整目录挂载（不要加 subPath，支持 kubelet 自动热更新！）
+          volumeMounts:
+            - name: config-vol
+              mountPath: /etc/pulse
+              readOnly: true
+      volumes:
+        - name: config-vol
+          configMap:
+            name: pulse-config
+            items:
+              - key: app.json
+                path: app.json
