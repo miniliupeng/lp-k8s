@@ -1,0 +1,10 @@
+# 生产级 StorageClass 参考模板（以 Kind local-path / 云盘为例）
+# 重点：核心数据存储类务必使用 Retain 回收策略 + WaitForFirstConsumer 延迟绑定
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: pulse-retain-sc
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pulse-data-pvc
+  labels:
+    app: pulse-api
+    episode: ep12
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  # Kind 默认自带名为 standard 的 StorageClass（rancher.io/local-path, WaitForFirstConsumer）
+  # 生产环境请替换为云厂商或集群内配置了 reclaimPolicy: Retain 的 StorageClass 名称
