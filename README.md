@@ -66,7 +66,7 @@ lp-k8s/
 ### 第 4 章 · `04-config-and-storage`（配置解耦与持久化存储）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |
 | :--- | :--- | :--- | :--- |
-| **EP 11** | [ConfigMap 与 Secret：生产级配置解耦与热更新](./docs/04-config-and-storage/11-configmap-and-secret.md) | 环境变量 vs Volume 挂载热更新差异、`subPath` 坑与 Secret 安全基线；[`pulse-cloud`](./pulse-cloud/) 实战后端正式启程（[配套靶场实验](./labs/04-config-and-storage/11-configmap-and-secret/)） | 🚧 成片制作中 |
+| **EP 11** | [ConfigMap 与 Secret：生产级配置解耦与热更新](./docs/04-config-and-storage/11-configmap-and-secret.md) | 环境变量 vs Volume 挂载热更新差异、`subPath` 坑与 Secret 安全基线；[`pulse-cloud`](./pulse-cloud/) 实战后端正式启程（[配套靶场实验](./labs/04-config-and-storage/11-configmap-and-secret/)） | [▶ B 站观看](https://www.bilibili.com/video/BV1SG2UzHEd1/) |
 | **EP 12** | `持久化存储：Volume、PV/PVC 与 StorageClass` | 存储解耦哲学、`ReadWriteOnce/Many` 选型、动态供给云盘与回收策略 `Retain/Delete` | ⏳ 待更新 |
 | **EP 13** | `StatefulSet 与有状态服务实战（数据库上云）` | Headless Service 稳定网络标识、有序启停与 `volumeClaimTemplates` | ⏳ 待更新 |
 
