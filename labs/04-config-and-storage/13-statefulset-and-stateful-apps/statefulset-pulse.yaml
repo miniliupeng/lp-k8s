@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: pulse-sts
+  labels:
+    app: pulse-sts
+    episode: ep13
+spec:
+  # 必须与 Headless Service 名称一致，用于生成固定 DNS 域名
+  serviceName: pulse-sts-headless
+  replicas: 3
+  podManagementPolicy: OrderedReady
+  selector:
+    matchLabels:
+      app: pulse-sts
+  template:
+    metadata:
+      labels:
+        app: pulse-sts
+    spec:
+      securityContext:
+        fsGroup: 1000
+      # 兼容非 root (USER node, uid=1000) 容器挂载 Kind local-path 卷时的写权限，零额外镜像拉取
+      initContainers:
+        - name: init-data-dir
+          image: pulse-api:v1
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 0
+          command: ["sh", "-c", "mkdir -p /data/pulse && chown -R 1000:1000 /data/pulse"]
+          volumeMounts:
+            - name: data
+              mountPath: /data/pulse
+      containers:
+        - name: pulse-api
+          image: pulse-api:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: APP_ENV
+              value: "stateful-lab"
+            - name: DATA_DIR
+              value: "/data/pulse"
+          volumeMounts:
+            - name: data
+              mountPath: /data/pulse
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            initialDelaySeconds: 2
+            periodSeconds: 3
+  # 每副本独享 PVC 模板：自动派生 data-pulse-sts-0 / data-pulse-sts-1 / data-pulse-sts-2
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 512Mi

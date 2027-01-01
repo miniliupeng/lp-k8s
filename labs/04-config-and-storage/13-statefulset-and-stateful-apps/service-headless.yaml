@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pulse-sts-headless
+  labels:
+    app: pulse-sts
+    episode: ep13
+spec:
+  # clusterIP: None 即 Headless Service（无头服务）：
+  # 不分配统一虚拟 IP，让 CoreDNS 直接为每个 StatefulSet Pod 注册固定专属域名：
+  # pulse-sts-0.pulse-sts-headless.<namespace>.svc.cluster.local
+  clusterIP: None
+  selector:
+    app: pulse-sts
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
