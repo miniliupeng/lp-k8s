@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulse-ha-demo
+  labels:
+    app: pulse-ha-demo
+    episode: ep14
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pulse-ha-demo
+  template:
+    metadata:
+      labels:
+        app: pulse-ha-demo
+    spec:
+      containers:
+        - name: pulse-api
+          image: pulse-api:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: APP_ENV
+              value: "ha-lab"
+          # 生产必配：requests 决定调度保底与 HPA 利用率分母；limits 锁死内存天花板防拖垮宿主机
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "128Mi"
+          # 1. Startup 探针：保护慢启动应用，成功前暂停 Liveness / Readiness
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            failureThreshold: 12
+            periodSeconds: 2
+          # 2. Readiness 探针：失败立即从 Service 摘流，不重启容器（配合 SIGTERM 优雅停机）
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            initialDelaySeconds: 2
+            periodSeconds: 3
+            failureThreshold: 2
+          # 3. Liveness 探针：只查进程自身是否僵死，绝不检查外部数据库！
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3

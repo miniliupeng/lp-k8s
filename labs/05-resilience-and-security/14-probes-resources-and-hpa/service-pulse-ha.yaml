@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pulse-ha-svc
+  labels:
+    app: pulse-ha-demo
+    episode: ep14
+spec:
+  selector:
+    app: pulse-ha-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000

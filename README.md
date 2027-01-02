@@ -73,7 +73,7 @@ lp-k8s/
 ### 第 5 章 · `05-resilience-and-security`（高可用、调度与安全）
 | 集数 | 标题 | 核心实战与避坑重点 | 状态 |
 | :--- | :--- | :--- | :--- |
-| **EP 14** | `高可用三件套：健康探针、资源配额与 HPA 自动扩容` | Liveness/Readiness/Startup 避坑、`OOMKilled` 根因、`requests/limits` 与压测触发 HPA | ⏳ 待更新 |
+| **EP 14** | [高可用三件套：健康探针、资源配额与 HPA 自动扩容](./docs/05-resilience-and-security/14-probes-resources-and-hpa.md) | Liveness/Readiness/Startup 避坑、`OOMKilled` 根因、`requests/limits` 与压测 `pulse-cloud` 触发 HPA（[配套靶场实验](./labs/05-resilience-and-security/14-probes-resources-and-hpa/)） | 🚧 成片制作中 |
 | **EP 15** | `进阶调度与 RBAC 安全防线` | Namespace 多环境隔离、节点亲和性/污点容忍（Taint/Toleration）、RBAC 最小权限与 NetworkPolicy | ⏳ 待更新 |
 
 ### 第 6 章 · `06-ecosystem-and-gitops`（云原生生态与可观测）

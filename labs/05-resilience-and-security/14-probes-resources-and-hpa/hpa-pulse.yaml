@@ -1,0 +1,28 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pulse-ha-hpa
+  labels:
+    app: pulse-ha-demo
+    episode: ep14
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pulse-ha-demo
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          # 当平均 CPU 占用超过 requests (100m) 的 50% (即 50m) 时自动扩容
+          averageUtilization: 50
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+    scaleDown:
+      # 生产建议保留默认 300 秒防抖；实验环境设为 60 秒便于快速观察自动缩容
+      stabilizationWindowSeconds: 60
